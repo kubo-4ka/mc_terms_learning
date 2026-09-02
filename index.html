@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Minecraftの用語から英語と漢字を楽しく学ぶ個人学習用Webアプリ"
+    />
+    <title>Minecraftことば学習帳</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="coal" class="is-booting">
+    <script>
+      (() => {
+        window.__mcBootStartedAt = performance.now();
+        try {
+          const saved = localStorage.getItem("mcstudy-theme");
+          const allowed = [
+            "chicken",
+            "pig",
+            "creeper",
+            "calcite",
+            "iron",
+            "lapis",
+            "redstone",
+            "diamond",
+            "coal",
+          ];
+          if (allowed.includes(saved)) document.body.dataset.theme = saved;
+        } catch (_) {}
+        window.setTimeout(() => {
+          const overlay = document.getElementById("bootOverlay");
+          if (!overlay) return;
+          overlay.classList.add("is-hiding");
+          document.body.classList.remove("is-booting");
+          window.setTimeout(() => overlay.remove(), 260);
+        }, 5000);
+      })();
+    </script>
+    <div
+      id="bootOverlay"
+      class="boot-overlay"
+      role="status"
+      aria-live="polite"
+      aria-label="アプリを読み込んでいます"
+    >
+      <div class="boot-overlay-card">
+        <span class="boot-spinner" aria-hidden="true"></span>
+        <strong>Minecraftことば学習帳</strong>
+        <span>読み込み中…</span>
+      </div>
+    </div>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">GAME × ENGLISH × KANJI</p>
+        <h1>Minecraftことば学習帳</h1>
+        <p class="subtitle">
+          遊んで知っている言葉から、英語・漢字・ゲームの歴史へ。
+        </p>
+      </div>
+      <div class="header-controls">
+        <label
+          >テーマ
+          <select id="themeSelect">
+            <option value="chicken">ニワトリ風</option>
+            <option value="pig">ブタ風</option>
+            <option value="creeper">クリーパー風</option>
+            <option value="calcite">方解石風</option>
+            <option value="iron">鉄鉱石風</option>
+            <option value="lapis">ラピスラズリ風</option>
+            <option value="redstone">レッドストーン風</option>
+            <option value="diamond">ダイヤモンド風</option>
+            <option value="coal">石炭風</option>
+          </select>
+        </label>
+        <button id="audioSettingsBtn" class="secondary">🔊 音声設定</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="メインメニュー">
+      <button class="tab active" data-tab="home">ホーム</button>
+      <button class="tab" data-tab="tree">ことばツリー</button>
+      <button class="tab" data-tab="terms">単語一覧</button>
+      <button class="tab" data-tab="sentences">短文一覧</button>
+      <button class="tab" data-tab="practice">4択練習</button>
+      <button class="tab" data-tab="sources">資料</button>
+      <button class="tab" data-tab="about">このアプリについて</button>
+    </nav>
+
+    <main>
+      <section id="home" class="panel active">
+        <section class="hero-card">
+          <div class="hero-head">
+            <div class="hero-copy">
+              <span class="pill">ランダム用語チェック</span>
+              <h2 id="randomEnglish">Woodland Mansion</h2>
+              <p id="randomJapanese" class="big-ja">森の洋館</p>
+            </div>
+            <div class="hero-quick-actions" aria-label="ランダム用語の操作">
+              <button
+                id="randomizeBtn"
+                class="icon-btn"
+                title="別の用語に振り直す"
+                aria-label="別の用語に振り直す"
+              >
+                🎲
+              </button>
+              <button
+                id="speakWordBtn"
+                class="hero-audio-btn"
+                title="英単語を聞く"
+              >
+                ▶ 単語
+              </button>
+              <button
+                id="speakSentenceBtn"
+                class="secondary hero-audio-btn"
+                title="短文をゆっくり聞く"
+              >
+                🐢 短文
+              </button>
+            </div>
+          </div>
+          <div id="randomDetails"></div>
+        </section>
+
+        <section class="mini-grid">
+          <article class="info-card">
+            <h3>知っているゲーム用語から学ぶ</h3>
+            <p>
+              英語の発音と意味、日本語表記の漢字と読み、語源、追加時期を一つのカードで確認します。🎲は何度でも振り直せます。ランダム表示はゲーム本体と遊び方を中心にし、発展技術語は除いています。
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>漢字の基準</h3>
+            <p>
+              小学校の学年表示は、文部科学省「小学校学習指導要領（平成29年告示）」の学年別漢字配当表を基準にしています。配当表にない字は、そのことをそのまま表示します。
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Minecraftの歴史と現在</h3>
+            <p>
+              このアプリは、<strong>2026年8月25日</strong>時点の公式資料を確認し、<strong
+                >Java Edition 26.2 / Bedrock Edition 26.45</strong
+              >
+              を安定版の基準として整理しています。ゲーム更新後は、名称や仕様が変わる場合があります。
+            </p>
+          </article>
+        </section>
+      </section>
+
+      <section id="tree" class="panel">
+        <div class="section-title">
+          <div>
+            <h2>ことばツリー</h2>
+            <p>
+              サバイバルで出会いやすい基本素材から、種類・加工・用途の広がりをたどります。
+            </p>
+          </div>
+        </div>
+
+        <details class="tree-intro tree-intro-details">
+          <summary class="tree-intro-summary">
+            <span
+              ><strong>まずは、よくある最初の流れ</strong
+              ><small
+                >原木 → 板材 → 作業台 → 木のツルハシ → 石 → 鉄へ</small
+              ></span
+            >
+            <span id="survivalPathCount" class="tree-summary-count"
+              >基本語</span
+            >
+          </summary>
+          <div class="tree-intro-body">
+            <p>
+              原木を手に入れ、板材と作業台を作り、木のツルハシから石、鉄へ。Minecraftを始めたときの流れに近い順で基本語を並べています。カード左上の番号を1から順にたどってください。
+            </p>
+            <div id="survivalPath" class="survival-path"></div>
+          </div>
+        </details>
+
+        <div class="tree-toolbar">
+          <input
+            id="treeSearch"
+            type="search"
+            placeholder="ツリー内を英語・日本語名で検索"
+          />
+          <select
+            id="treeSearchScope"
+            class="search-scope-select"
+            aria-label="ツリー検索の対象"
+          >
+            <option value="name">検索対象：名称のみ</option>
+            <option value="all">検索対象：名称・説明など</option>
+          </select>
+          <span class="muted"
+            >用語を押すと「単語一覧」で詳しく確認できます。</span
+          >
+        </div>
+        <div id="treeSearchResults" class="tree-search-results hidden"></div>
+
+        <section class="tree-section">
+          <div class="tree-section-head">
+            <h3>基本素材から広がる</h3>
+            <p>木材・石材・鉱石・道具を、基本の種類から加工形へたどります。</p>
+          </div>
+          <div id="materialTree" class="concept-tree"></div>
+        </section>
+
+        <section class="tree-section">
+          <div class="tree-section-head">
+            <h3>全カテゴリから探す</h3>
+            <p>
+              全収録語を「学習範囲 → カテゴリ →
+              サブカテゴリ」の順で確認できます。
+            </p>
+          </div>
+          <div id="categoryTree" class="concept-tree"></div>
+        </section>
+
+        <section class="tree-section">
+          <div class="tree-section-head">
+            <h3>
+              treeコマンド風に見る <span class="experimental-badge">実験</span>
+            </h3>
+            <p>
+              同じ2,338語を、分類・Edition・漢字の学習段階・英語の頭文字という別の観点から、文字だけの階層一覧として眺められます。
+            </p>
+          </div>
+          <details id="commandTreePanel" class="tree-root command-tree-panel">
+            <summary>
+              <span>観点別の文字ツリーを開く</span
+              ><strong id="commandTreePerspectiveCount">6観点</strong>
+            </summary>
+            <div class="tree-root-body command-tree-body">
+              <div class="command-tree-controls">
+                <label
+                  >観点
+                  <select id="commandTreePerspective">
+                    <option value="wood-basic">基本の樹形図：木材</option>
+                    <option value="stone-basic">基本の樹形図：石材</option>
+                    <option value="area">
+                      学習範囲 → カテゴリ → サブカテゴリ
+                    </option>
+                    <option value="edition">Edition → カテゴリ</option>
+                    <option value="kanji">漢字の学習段階 → カテゴリ</option>
+                    <option value="initial">英語の頭文字 → カテゴリ</option>
+                  </select>
+                </label>
+                <label class="command-tree-check"
+                  ><input id="commandTreeShowTerms" type="checkbox" />
+                  用語名まで表示</label
+                >
+              </div>
+              <p class="tree-guide">
+                木材・石材の基本関係や、全収録語の分類を
+                <code>tree</code>
+                コマンドに近い罫線文字で確認できます。「用語名まで表示」は全収録語を扱う観点で利用できます。
+              </p>
+              <pre
+                id="commandTreeOutput"
+                class="command-tree-output"
+                tabindex="0"
+                aria-label="観点別の文字ツリー"
+              ></pre>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <section id="terms" class="panel">
+        <div class="section-title">
+          <div>
+            <h2>単語一覧</h2>
+            <p id="termCountText"></p>
+            <p id="coverageMiniText" class="coverage-mini"></p>
+          </div>
+        </div>
+        <div class="filters">
+          <input
+            id="termSearch"
+            type="search"
+            placeholder="英語・日本語名で検索"
+          />
+          <select
+            id="termSearchScope"
+            class="search-scope-select"
+            aria-label="単語検索の対象"
+          >
+            <option value="name">検索対象：名称のみ</option>
+            <option value="all">検索対象：名称・説明など</option>
+          </select>
+          <select id="areaFilter">
+            <option value="all">すべての学習範囲</option>
+            <option value="ゲーム本体">ゲーム本体</option>
+            <option value="遊び方・システム">遊び方・システム</option>
+            <option value="発展・技術">発展・技術</option>
+          </select>
+          <select id="categoryFilter">
+            <option value="all">すべてのカテゴリ</option>
+          </select>
+          <select id="subcategoryFilter">
+            <option value="all">すべてのサブカテゴリ</option>
+          </select>
+          <select id="editionFilter">
+            <option value="all">すべてのエディション</option>
+            <option value="java-only">Java限定</option>
+            <option value="bedrock-only">Bedrock限定</option>
+            <option value="java-tech">Java技術系</option>
+            <option value="bedrock-tech">Bedrock技術系</option>
+            <option value="bedrock-creator">Bedrock Creator系</option>
+            <option value="unmarked">共通・未指定</option>
+          </select>
+          <select id="sortSelect">
+            <option value="category">カテゴリ順</option>
+            <option value="english">アルファベット順</option>
+            <option value="japanese">日本語順</option>
+            <option value="dateAsc">追加時期順（古い→新しい）</option>
+            <option value="dateDesc">追加時期順（新しい→古い）</option>
+          </select>
+        </div>
+        <p class="list-note">
+          学習範囲を「ゲーム本体」「遊び方・システム」「発展・技術」に分けました。コマンドは独立カテゴリです。発展・技術ではCreator/API、サーバー・ネットワーク、実行環境などをサブカテゴリで絞り込めます。
+        </p>
+        <div id="termList" class="term-list"></div>
+      </section>
+
+      <section id="sentences" class="panel">
+        <div class="section-title">
+          <div>
+            <h2>短文一覧</h2>
+            <p id="sentenceCountText"></p>
+          </div>
+        </div>
+        <div class="filters">
+          <input
+            id="sentenceSearch"
+            type="search"
+            placeholder="英文・日本語・用語で検索"
+          />
+          <select id="sentenceArea">
+            <option value="all">すべての学習範囲</option>
+            <option value="ゲーム本体">ゲーム本体</option>
+            <option value="遊び方・システム">遊び方・システム</option>
+            <option value="発展・技術">発展・技術</option>
+          </select>
+          <select id="sentenceCategory">
+            <option value="all">すべてのカテゴリ</option>
+          </select>
+          <select id="sentenceSubcategory">
+            <option value="all">すべてのサブカテゴリ</option>
+          </select>
+          <select id="sentenceEdition">
+            <option value="all">すべてのエディション</option>
+            <option value="java-only">Java限定</option>
+            <option value="bedrock-only">Bedrock限定</option>
+            <option value="java-tech">Java技術系</option>
+            <option value="bedrock-tech">Bedrock技術系</option>
+            <option value="bedrock-creator">Bedrock Creator系</option>
+            <option value="unmarked">共通・未指定</option>
+          </select>
+          <select id="sentenceSort">
+            <option value="category">カテゴリ順</option>
+            <option value="english">英文順</option>
+            <option value="term">用語のアルファベット順</option>
+            <option value="dateAsc">追加時期順（古い→新しい）</option>
+            <option value="dateDesc">追加時期順（新しい→古い）</option>
+          </select>
+        </div>
+        <p class="list-note">
+          短文はMinecraft内の入手場所・性質・採掘・クラフト・用途・挙動・追加時期などを題材にしたオリジナル英文です。ゲーム内での意味、一般英語の意味、語源・関連知識は別欄に分けています。公式英文の転載ではありません。
+        </p>
+        <div id="sentenceList" class="sentence-list"></div>
+      </section>
+
+      <section id="practice" class="panel">
+        <div id="practiceSetup">
+          <div class="section-title">
+            <div>
+              <h2>4択練習</h2>
+              <p>
+                知っているMinecraft用語で、英語・意味・漢字の読みを反復します。
+              </p>
+            </div>
+          </div>
+          <div class="practice-settings">
+            <label
+              >出題モード
+              <select id="practiceMode">
+                <option value="mixed">おまかせ混合</option>
+                <option value="enToJa">英語 → 日本語</option>
+                <option value="jaToEn">日本語 → 英語</option>
+                <option value="reading">
+                  日本語 → 読み（漢字を含む用語のみ）
+                </option>
+              </select>
+            </label>
+            <label
+              >問題数
+              <select id="questionCount">
+                <option value="10">10問</option>
+                <option value="20">20問</option>
+                <option value="30">30問</option>
+                <option value="all">対象用語から最大</option>
+              </select>
+            </label>
+            <label
+              >学習範囲
+              <select id="practiceArea">
+                <option value="ゲーム本体">ゲーム本体</option>
+                <option value="遊び方・システム">遊び方・システム</option>
+                <option value="発展・技術">発展・技術</option>
+                <option value="all">すべて</option>
+              </select>
+            </label>
+            <label
+              >カテゴリ
+              <select id="practiceCategory">
+                <option value="all">すべて</option>
+              </select>
+            </label>
+            <label
+              >サブカテゴリ
+              <select id="practiceSubcategory">
+                <option value="all">すべて</option>
+              </select>
+            </label>
+            <label
+              >エディション表示
+              <select id="practiceEdition">
+                <option value="all">すべて</option>
+                <option value="java-only">Java限定</option>
+                <option value="bedrock-only">Bedrock限定</option>
+                <option value="java-tech">Java技術系</option>
+                <option value="bedrock-tech">Bedrock技術系</option>
+                <option value="bedrock-creator">Bedrock Creator系</option>
+                <option value="unmarked">共通・未指定</option>
+              </select>
+            </label>
+            <button id="startPractice">この設定で始める</button>
+          </div>
+          <p class="list-note">
+            初期値は「ゲーム本体」です。フィルタは「ゲーム本体 →
+            遊び方・システム →
+            発展・技術」の順で整理し、選んだ学習範囲に応じてカテゴリとサブカテゴリを絞り込みます。Creator/APIなどの発展技術語は選んだときだけ出題します。「日本語
+            → 読み」ではカタカナだけの用語は出題しません。
+          </p>
+        </div>
+        <div id="practiceGame" class="hidden"></div>
+        <div id="practiceResult" class="hidden"></div>
+      </section>
+
+      <section id="sources" class="panel">
+        <div class="section-title">
+          <div>
+            <h2>資料</h2>
+            <p>
+              漢字やMinecraftの学習内容を確認するときに参照する主な公式資料です。
+            </p>
+          </div>
+        </div>
+        <div class="source-tools">
+          <input
+            id="sourceSearch"
+            type="search"
+            placeholder="資料名・内容から検索（例: 銅、コマンド、漢字）"
+          /><span id="sourceCount" class="muted"></span>
+        </div>
+        <div id="sourceList" class="source-list"></div>
+        <p class="list-note">
+          用語カードの公式リンクは、その用語を実際に説明している公式記事・公式資料が確認できた場合に表示します。同じ公式記事が関連する用語群をまとめて扱っている場合は、複数語から共有して参照します。資料集では、漢字資料とMinecraft資料を分け、Minecraft資料は記事の役割ごとに整理しています。公式記事上で
+          Published /
+          公開済みの日付を確認できる場合は「公開」として表示し、Microsoft
+          LearnやHelp
+          Centerなど継続更新型のリファレンスには無理に固定日を付けません。
+        </p>
+      </section>
+
+      <section id="about" class="panel">
+        <div class="section-title">
+          <div>
+            <h2>このアプリについて</h2>
+            <p>
+              収録範囲、情報の確認基準、エディション差など、この学習帳の考え方をまとめています。
+            </p>
+          </div>
+        </div>
+        <article class="history-card">
+          <h3>情報の確認基準</h3>
+          <p class="basis-note">
+            このアプリ内の名称・追加時期・エディション差などを最後に確認した日と、その時点で基準にした安定版です。
+          </p>
+          <div class="history-grid basis-grid">
+            <div>
+              <span>確認日</span><strong>2026-08-27</strong
+              ><small>この日までの公式資料を確認</small>
+            </div>
+            <div>
+              <span>Java Edition</span><strong>26.2</strong
+              ><small>安定版</small>
+            </div>
+            <div>
+              <span>Bedrock Edition</span><strong>26.45</strong
+              ><small>2026-08-20 Hotfixを含む安定版</small>
+            </div>
+          </div>
+          <p class="list-note">
+            確認日より後のSnapshot /
+            Previewは、個別カードで明示しているテスト要素を除き、原則として安定版の基準には含めません。
+          </p>
+        </article>
+        <article class="coverage-card">
+          <div class="coverage-head">
+            <div>
+              <h3>収録の構成</h3>
+              <p>
+                現在の全収録語を「ゲーム本体」「遊び方・システム」「発展・技術」の3つに分けて表示します。
+              </p>
+            </div>
+            <strong id="coveragePercent">—</strong>
+          </div>
+          <div
+            id="coverageComposition"
+            class="coverage-composition"
+            aria-label="学習範囲ごとの収録割合"
+          ></div>
+          <div class="coverage-summary" id="coverageSummary"></div>
+          <details class="coverage-details">
+            <summary>カテゴリ別の収録数を見る</summary>
+            <div id="coverageCategories" class="coverage-categories"></div>
+          </details>
+          <p class="list-note">
+            カテゴリ別の件数と全体比は折り畳みで確認できます。ブロックは用途別に整理し、階段・ドア等は代表的な材料例を収録します。
+          </p>
+          <p id="coverageNote" class="list-note"></p>
+        </article>
+        <article class="coverage-card core-coverage-card">
+          <div class="coverage-head">
+            <div>
+              <h3>主要要素の収録目安</h3>
+              <p>
+                現在のMinecraft全体の規模と、このアプリで扱っている語数をざっくり比較します。定義が一致しないため、厳密な収録率ではありません。
+              </p>
+            </div>
+          </div>
+          <div id="coreCoverage" class="core-coverage"></div>
+          <p id="coreCoverageNote" class="list-note"></p>
+        </article>
+        <article class="roadmap-card">
+          <div class="roadmap-head">
+            <div>
+              <h3>収録・更新方針</h3>
+              <p>
+                完成版として継続利用するための、収録範囲と更新時の判断基準です。
+              </p>
+            </div>
+            <strong id="roadmapEstimate"></strong>
+          </div>
+          <div id="roadmapPhases" class="roadmap-phases"></div>
+          <p id="roadmapNote" class="list-note"></p>
+        </article>
+        <article class="coverage-card sentence-policy-card">
+          <div class="coverage-head">
+            <div>
+              <h3>短文とことばメモの役割</h3>
+              <p>同じカードの中でも、学ぶ内容の役割を分けています。</p>
+            </div>
+          </div>
+          <p>
+            <strong>短文</strong
+            >は、Minecraftの中で「どこにあるか・どう作るか・何が起こるか・何に使うか」を中心にします。<strong>Minecraftでの意味</strong>ではゲーム内で何を指すか、<strong>英語の意味</strong>では一般語義、<strong>語源・メモ</strong>では語源・品詞・元素記号や関連知識を扱います。
+          </p>
+          <p class="list-note">
+            材料違いの階段やドアでも、クラフト、採掘、操作、見た目、追加時期など観点を散らし、同じ言い回しだけが続かないようにします。
+          </p>
+        </article>
+        <article class="edition-guide">
+          <h3>エディション差の表示</h3>
+          <div class="edition-legend">
+            <span class="edition-badge java-only">Java限定</span
+            ><span class="edition-badge bedrock-only">Bedrock限定</span
+            ><span class="edition-badge java-tech">Java技術系</span
+            ><span class="edition-badge bedrock-tech">Bedrock技術系</span
+            ><span class="edition-badge bedrock-creator"
+              >Bedrock Creator系</span
+            >
+          </div>
+          <p>
+            明確に確認できる用語だけバッジを付けます。<strong>限定</strong>はゲーム機能・コマンド等が片方のEditionに固有であること、<strong
+              >技術系 / Creator系</strong
+            >はそのEditionの開発・制作資料で使う文脈を示します。Creator系の一般語が他Editionで概念として存在しない、と断定する表示ではありません。未確認・共通要素は無理にラベル付けしません。
+          </p>
+        </article>
+        <article class="notice">
+          <h3>利用上の注意</h3>
+          <p>
+            このアプリはMinecraftを題材にした個人作成の学習用アプリで、Mojang
+            Studios / Microsoft
+            の公式製品ではありません。公式記事や公開資料を参照して学習向けに整理していますが、翻訳・語源・追加時期・エディション差を含め、内容の完全性や常時の正確性を保証するものではありません。ゲームの更新により名称・仕様が変わる場合があります。正確な最新情報は各公式資料をご確認ください。
+          </p>
+          <p>
+            Minecraft は Microsoft / Mojang Studios
+            の商標・著作物です。本アプリにはゲーム画像・テクスチャ・音源を同梱していません。
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="audioDialog">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-head">
+          <h2>英語音声設定</h2>
+          <button value="close" class="close-btn" aria-label="閉じる">×</button>
+        </div>
+        <p class="muted">
+          ブラウザ標準の SpeechSynthesis
+          を使用します。APIには音声の性別情報がないため、初回は Samantha / Ava /
+          Zira
+          など女性名として知られる英語音声を名前から優先し、なければ端末の英語音声を選びます。
+        </p>
+        <label>英語音声<select id="voiceSelect"></select></label>
+        <label
+          >単語の速度 <output id="wordRateOut"></output
+          ><input id="wordRate" type="range" min="0.45" max="1.2" step="0.05"
+        /></label>
+        <label
+          >短文の速度 <output id="sentenceRateOut"></output
+          ><input
+            id="sentenceRate"
+            type="range"
+            min="0.35"
+            max="1.0"
+            step="0.05"
+        /></label>
+        <label
+          >高さ <output id="pitchOut"></output
+          ><input id="pitch" type="range" min="0.7" max="1.3" step="0.05"
+        /></label>
+        <div class="dialog-actions">
+          <button type="button" id="testVoice">この音声を確認</button
+          ><button value="close" class="secondary">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer>
+      Minecraftことば学習帳 / 情報確認: 2026-08-27 / Java 26.2 / Bedrock 26.45
+    </footer>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
