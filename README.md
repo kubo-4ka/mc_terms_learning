@@ -2,7 +2,7 @@
 
 Minecraft を楽しみながら、ゲーム内で出会う英語・日本語・漢字・語源・ゲーム知識へ学びを広げる、HTML / CSS / JavaScript 製の学習 Web アプリです。
 
-ブラウザだけで動作し、外部ライブラリは必要ありません。`index.html` を開いて利用できます。
+外部ライブラリを必要とせず、通常のブラウザで利用できます。GitHub Pages など HTTPS で公開した場合は、スマートフォンや PC に Web アプリとしてインストールできます。
 
 ## DEMO
 
@@ -14,7 +14,7 @@ https://github.com/kubo-4ka/mc_terms_learning
 
 ## 収録内容
 
-- 総収録数: 2,338 語
+- 総収録数: 2,344 語
 - 学習範囲: ゲーム本体 / 遊び方・システム / 発展・技術
 - 英語名・日本語名・読み
 - Minecraft 内での意味
@@ -77,6 +77,19 @@ Minecraft 公式、Microsoft Learn、文部科学省等の資料を分野別に�
 
 情報確認基準、収録構成、主要要素の収録目安、Edition 差、収録方針、利用上の注意などを確認できます。
 
+## インストールとオフライン利用
+
+GitHub Pages のような HTTPS 環境では、対応ブラウザの「アプリをインストール」「ホーム画面に追加」などから Web アプリとして追加できます。
+
+初回にオンラインで読み込むと、Service Worker が学習アプリ本体・スタイル・用語データ・アイコン等の主要ファイルを端末のキャッシュへ保存します。その後は機内モードなど通信できない状態でも、収録済みの用語・ツリー・4 択練習などの主要機能を利用できます。
+
+- 外部の公式資料リンクを開くには通信が必要です。
+- SpeechSynthesis の音声がオフラインで利用できるかは、OS・ブラウザ・端末にインストールされている音声によって異なります。
+- テーマ変更時は `theme-color` も更新し、対応ブラウザではステータスバー等のブラウザ UI も選択テーマに近い色へ追随します。
+- iPhone / iPad のホーム画面起動時は、画面の安全領域とテーマ背景を使って上端まで一体感が出るようにしています。
+
+`index.html` を直接開く使い方でも基本機能は利用できますが、インストールと Service Worker によるオフライン保存は HTTPS または localhost 環境で利用します。
+
 ## 英語音声
 
 ブラウザ標準の `SpeechSynthesis` を使用します。
@@ -109,9 +122,9 @@ Minecraft 公式、Microsoft Learn、文部科学省等の資料を分野別に�
 
 ## 情報確認基準
 
-- 情報確認日: 2026-08-27
-- Java Edition 安定版: 26.2
-- Bedrock Edition 安定版: 26.45
+- 情報確認日: 2026-09-24
+- Java Edition 安定版: 26.3
+- Bedrock Edition 安定版: 26.51
 
 Snapshot / Preview / Beta の内容は、安定版と混同しないよう区別して扱います。
 
@@ -142,6 +155,7 @@ CSV は UTF-8 BOM 付きです。
 - `addEventListener()` で操作と処理をつなぐ
 - LocalStorage で設定を保存する
 - SpeechSynthesis 等のブラウザ API を利用する
+- Web App Manifest と Service Worker でインストール・オフライン利用に対応する
 
 という流れを基本としています。
 
@@ -153,6 +167,12 @@ mc_terms_learning/
 ├─ style.css
 ├─ app.js
 ├─ data.js
+├─ manifest.webmanifest
+├─ service-worker.js
+├─ icons/
+│  ├─ icon-180.png
+│  ├─ icon-192.png
+│  └─ icon-512.png
 ├─ README.md
 └─ csv_export/
 ```

@@ -560,6 +560,7 @@ const MEANING_READINGS = {
 };
 
 function init() {
+  initServiceWorker();
   initTabs();
   initThemes();
   initSearchSettings();
@@ -591,15 +592,46 @@ function initTabs() {
   $$(".tab").forEach((b) => (b.onclick = () => activateTab(b.dataset.tab)));
 }
 
+function syncThemeChrome() {
+  const bg = getComputedStyle(document.body).getPropertyValue("--bg").trim();
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (bg && meta) meta.setAttribute("content", bg);
+  if (bg) document.documentElement.style.backgroundColor = bg;
+}
+
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  syncThemeChrome();
+}
+
 function initThemes() {
   let saved = localStorage.getItem("mcstudy-theme") || "chicken";
   if (!themeNames.includes(saved)) saved = "chicken";
-  document.body.dataset.theme = saved;
+  applyTheme(saved);
   $("#themeSelect").value = saved;
   $("#themeSelect").onchange = (e) => {
-    document.body.dataset.theme = e.target.value;
+    applyTheme(e.target.value);
     localStorage.setItem("mcstudy-theme", e.target.value);
   };
+}
+
+function initServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  if (
+    location.protocol !== "https:" &&
+    location.hostname !== "localhost" &&
+    location.hostname !== "127.0.0.1"
+  )
+    return;
+  window.addEventListener(
+    "load",
+    () => {
+      navigator.serviceWorker.register("./service-worker.js").catch((err) => {
+        console.warn("Service Worker registration failed:", err);
+      });
+    },
+    { once: true }
+  );
 }
 
 function finishBoot() {

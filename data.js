@@ -1,5 +1,7 @@
 const KANJI_GRADES = {
   "穫": "小学校の学年別漢字配当表には掲載されません（中学校以降で学ぶ常用漢字など）",
+  "棄": "小学校の学年別漢字配当表には掲載されません（中学校以降で学ぶ常用漢字など）",
+  "藁": "小学校の学年別漢字配当表には掲載されません",
   "這": "小学校の学年別漢字配当表には掲載されません",
   "溺": "小学校の学年別漢字配当表には掲載されません（中学校以降で学ぶ常用漢字など）",
   "殖": "小学校の学年別漢字配当表には掲載されません（中学校以降で学ぶ常用漢字など）",
@@ -2033,7 +2035,7 @@ const SOURCES = [
   {
     "title": "Minecraft公式: TwitchCon 2026 マインクラフト ライブまとめ",
     "url": "https://www.minecraft.net/ja-jp/article/minecraft-live-twitchcon-rotterdam-recap-jp",
-    "note": "Dappled Forest（まだらな森バイオーム）、Abandoned Camp（廃キャンプ）、Poplar Trees（ポプラの木）、Red Shrubs（赤い茂み）など第3弾Game Dropの日本語表現を確認できる公式記事。",
+    "note": "Dappled Forest（まだらな森）、Abandoned Camp（放棄されたキャンプ）、Poplar Trees（ポプラの木）、Red Shrubs（赤い茂み）など第3弾Game Dropの日本語表現を確認できる公式記事。",
     "section": "minecraft",
     "group": "アップデート・Game Drop",
     "published": "2026-05-31"
@@ -2494,18 +2496,50 @@ const SOURCES = [
     "group": "基本説明・歴史・遊び方",
     "published": "2014-09-15"
   }
+  ,{
+    "title": "Minecraft公式: ウィルダネス・バウンド",
+    "url": "https://www.minecraft.net/ja-jp/article/drop-3-2026-name-announce-jp",
+    "note": "Wilderness Bound（ウィルダネス・バウンド）、Dappled Forest（まだらな森）、Abandoned Camp（放棄されたキャンプ）、Straw Bed（藁のベッド）、Shelf Mushroom（サルノコシカケ）などの公式日本語表現を確認できる記事。",
+    "section": "minecraft",
+    "group": "アップデート・Game Drop",
+    "published": "2026-09-06"
+  },
+  {
+    "title": "Minecraft Java Edition 26.3",
+    "url": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
+    "note": "2026年9月15日に正式公開されたWilderness BoundのJava版リリースノート。まだらな森、ポプラ、放棄されたキャンプ、地図、Realms、OITなどを確認できる。",
+    "section": "minecraft",
+    "group": "アップデート・Game Drop",
+    "published": "2026-09-15"
+  },
+  {
+    "title": "Minecraft: Bedrock Edition 26.50 - Wilderness Bound",
+    "url": "https://feedback.minecraft.net/hc/en-us/articles/48826825649933-Minecraft-Bedrock-Edition-26-50-Changelog-Wilderness-Bound",
+    "note": "2026年9月15日に公開されたBedrock版Wilderness Boundの公式Changelog。放棄されたキャンプ、クッション、藁のベッド、羊毛・コンクリートの階段/ハーフブロックなどを確認できる。",
+    "section": "minecraft",
+    "group": "アップデート・Game Drop",
+    "published": "2026-09-15"
+  },
+  {
+    "title": "Minecraft: Bedrock Edition 26.51 Hotfix",
+    "url": "https://feedback.minecraft.net/hc/en-us/articles/48915928859789-Minecraft-Bedrock-Edition-26-51-Hotfix-Changelog",
+    "note": "Wilderness Bound公開後のBedrock安定版Hotfix。26.51での安定性修正を確認できる公式Changelog。",
+    "section": "minecraft",
+    "group": "アップデート・Game Drop",
+    "published": "2026-09-15"
+  }
 ]
 
 const CORE_REFERENCE = {
-  checked: "2026-08-27",
-  java: "26.2",
-  bedrock: "26.45",
+  checked: "2026-09-24",
+  java: "26.3",
+  bedrock: "26.51",
   items: [
     {key:"blocks", label:"ブロック", game:"約1,000〜1,200種類", status:"主要系統をかなり広く収録", note:"本アプリのブロック系カテゴリ数と比較します。材質・色だけの派生は今後、代表例を中心にします。"},
     {key:"items", label:"アイテム", game:"約1,200〜1,500 ID", status:"主要な装備・食料・素材を広く収録", note:"ゲーム側のItem registryは、持てるブロックもitemとして数えるため、ブロックと単純に足し算・割合比較はできません。"},
     {key:"mobs", label:"モブ", game:"約90種", status:"基本モブを概ね収録", note:"本アプリのモブ語数には、亜種・見た目違い・職業などの学習語も含むため、ゲーム側の『種類数』より多くなることがあります。"}
   ],
-  note: "ゲーム全体の数はJava 26.2の公開レジストリ集計やBedrockのVanilla Listingsなどから、数え方の差も含めて丸めた概算です。Edition、技術用ID、色・材質違い、ブロックをItemにも数えるかなどで数が変わるため、厳密な『収録率』ではなく現在規模をつかむ参考値として表示します。"
+  note: "ゲーム全体の数はJavaの公開レジストリ集計やBedrockのVanilla Listingsなどから、数え方の差も含めて丸めた概算です。Edition、技術用ID、色・材質違い、ブロックをItemにも数えるかなどで数が変わるため、厳密な『収録率』ではなく現在規模をつかむ参考値として表示します。"
 };
 
 const COVERAGE_PLAN = {
@@ -41625,35 +41659,36 @@ const TERMS = [
     "id": "dappled-forest",
     "category": "バイオーム",
     "en": "Dappled Forest",
-    "ja": "まだらな森バイオーム",
-    "reading": "まだらなもりばいおーむ",
-    "meaning": "寒冷なバイオームの近くに生成し、色の異なるポプラの葉や赤い茂み、シェルフマッシュルームが見られる2026年第3弾Game Dropの新しい森。",
+    "ja": "まだらな森",
+    "reading": "まだらなもり",
+    "meaning": "寒冷なバイオームの近くに生成し、色の異なるポプラの葉や赤い茂み、サルノコシカケが見られるWilderness Boundの森。",
     "wordMeaning": "dappled = 斑点のある・まだら模様の、forest = 森林。",
     "etymology": "dapple は光や色が斑点状に散る様子を表す語で、dappled sunlight なら「木漏れ日のようにまだらな日差し」。色彩の違う葉が混じる森の名前にその感覚が生きている。",
     "kanji": [
       "森"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A dappled forest mixes red, orange, and yellow poplar leaves near colder regions.",
     "sentenceJa": "まだらな森では、寒い地域の近くで赤・橙・黄のポプラの葉が混ざって見える。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "abandoned-camp",
     "category": "ストラクチャー",
     "en": "Abandoned Camp",
-    "ja": "廃キャンプ",
-    "reading": "はいきゃんぷ",
-    "meaning": "複数のバイオームに異なる外観で生成し、チェストや樽、わらのベッドなどが見つかる2026年第3弾Game Dropの建造物。",
+    "ja": "放棄されたキャンプ",
+    "reading": "ほうきされたきゃんぷ",
+    "meaning": "複数のバイオームに異なる外観で生成し、チェストや樽、藁のベッドなどが見つかるWilderness Boundの建造物。",
     "wordMeaning": "abandoned = 放棄された、camp = 野営地・キャンプ。",
     "etymology": "abandon は「見捨てる・放棄する」。abandoned は過去分詞が形容詞になった形で、abandoned building のように人が去った場所にも使う。",
     "kanji": [
-      "廃"
+          "放",
+          "棄"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "An abandoned camp changes its design to suit the biome where it appears.",
-    "sentenceJa": "廃キャンプは、生成されるバイオームに合わせて外観が変わる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "sentenceJa": "放棄されたキャンプは、生成されるバイオームに合わせて外観が変わる。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-tree",
@@ -41667,10 +41702,10 @@ const TERMS = [
     "kanji": [
       "木"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar tree can grow with any one of three leaf colors from the same kind of sapling.",
     "sentenceJa": "ポプラの木は、同じ種類の苗木から3色のどれかの葉を持つ木に育つ。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "fallen-poplar-tree",
@@ -41685,10 +41720,10 @@ const TERMS = [
       "倒",
       "木"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Shelf mushrooms may grow on a fallen poplar tree as well as on an upright one.",
-    "sentenceJa": "シェルフマッシュルームは立木だけでなく、倒れたポプラの木にも生えることがある。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "sentenceJa": "サルノコシカケは立木だけでなく、倒れたポプラの木にも生えることがある。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-log",
@@ -41703,10 +41738,10 @@ const TERMS = [
       "原",
       "木"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Poplar logs form the trunk and can be turned into the rest of the poplar wood set.",
     "sentenceJa": "ポプラの原木は幹を作り、ほかのポプラ木材ブロックの材料になる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "stripped-poplar-log",
@@ -41724,10 +41759,10 @@ const TERMS = [
       "原",
       "木"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Stripping a poplar log exposes a smoother inner surface that suits lighter builds.",
     "sentenceJa": "ポプラの原木の樹皮を剥ぐと、より滑らかな内側の色が現れ、明るい建築に合わせやすい。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-wood",
@@ -41741,10 +41776,10 @@ const TERMS = [
     "kanji": [
       "木"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Poplar wood keeps bark on every face, so exposed ends do not interrupt a bark-covered pattern.",
     "sentenceJa": "ポプラの木は全ての面が樹皮なので、端面が見えても樹皮模様を続けられる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "stripped-poplar-wood",
@@ -41761,10 +41796,10 @@ const TERMS = [
       "剥",
       "木"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Stripped poplar wood gives the same smooth grain on all six faces of the block.",
     "sentenceJa": "樹皮を剥いだポプラの木は、6面すべてに同じ滑らかな木目を出せる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-planks",
@@ -41779,10 +41814,10 @@ const TERMS = [
       "板",
       "材"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Poplar planks turn the gray-toned wood into a flat surface for floors and walls.",
     "sentenceJa": "ポプラの板材は灰色がかった木材を平らな面にし、床や壁に使いやすくする。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-stairs",
@@ -41797,10 +41832,10 @@ const TERMS = [
       "階",
       "段"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Poplar stairs let a gray wood palette climb vertically without switching to stone.",
     "sentenceJa": "ポプラの階段なら、灰色系の木材配色を石材へ変えずに高さ方向へつなげられる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-slab",
@@ -41812,10 +41847,10 @@ const TERMS = [
     "wordMeaning": "slab = 厚く平たい板・平板。",
     "etymology": "slab は石や木などの「厚い平板」。英語名は half block ではなく slab なので、建築英語の語彙として覚えられる。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar slab can make half-height steps and thinner shelves without changing material.",
     "sentenceJa": "ポプラのハーフブロックは素材を変えずに半分の高さの段差や薄い棚を作れる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-fence",
@@ -41827,10 +41862,10 @@ const TERMS = [
     "wordMeaning": "fence = 柵・囲い。",
     "etymology": "fence は土地や動物を区切る「柵」。動詞では to fence in で「囲い込む」となり、名詞から動作へ広がる語。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar fence can border a path while keeping the new wood color visible outdoors.",
     "sentenceJa": "ポプラのフェンスは新しい木の色を屋外に見せながら、道の境界を作れる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-fence-gate",
@@ -41844,10 +41879,10 @@ const TERMS = [
     "kanji": [
       "門"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Place a poplar fence gate where a fenced path needs a passage for players and animals.",
     "sentenceJa": "フェンスで囲った道に人や動物の通り道が必要なら、ポプラのフェンスゲートを置ける。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-door",
@@ -41859,10 +41894,10 @@ const TERMS = [
     "wordMeaning": "door = 扉・ドア。",
     "etymology": "door は建物の出入口にある「扉」。英語の next door は「隣の家・隣に」という表現になり、物そのものから場所の関係を表す語にも広がる。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar door adds the same pale gray wood tone to an entrance as the surrounding walls.",
     "sentenceJa": "ポプラのドアは、周囲の壁と同じ淡い灰色の木調を入口にも使える。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-trapdoor",
@@ -41874,10 +41909,10 @@ const TERMS = [
     "wordMeaning": "trapdoor = 床や天井などにある開閉式の小扉。",
     "etymology": "trapdoor は trap「罠」+ door「扉」。もともとは床などに隠された扉を指す語で、Minecraftでは装飾や窓枠にも広く使われる。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Poplar trapdoors can act as shutters, hatches, or thin decorative panels.",
     "sentenceJa": "ポプラのトラップドアは、雨戸・ハッチ・薄い装飾パネルのようにも使える。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-pressure-plate",
@@ -41893,10 +41928,10 @@ const TERMS = [
       "圧",
       "板"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar pressure plate can hide a simple trigger inside a floor made from the same wood family.",
     "sentenceJa": "ポプラの感圧板なら、同じ木材の床の中に簡単なスイッチをなじませられる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-button",
@@ -41908,10 +41943,10 @@ const TERMS = [
     "wordMeaning": "button = ボタン・押しボタン。",
     "etymology": "button は衣服の「ボタン」と機械の「押しボタン」の両方に使う。形は違っても「小さく押して働かせるもの」という共通イメージがある。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar button gives a brief signal, making it useful for doors that should not stay powered.",
     "sentenceJa": "ポプラのボタンは短時間だけ信号を出すため、開きっぱなしにしたくない扉に向いている。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-sign",
@@ -41926,10 +41961,10 @@ const TERMS = [
       "看",
       "板"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Write a direction on a poplar sign to guide visitors through a dappled-forest build.",
     "sentenceJa": "ポプラの看板に方向を書けば、まだらな森風の建築で来訪者を案内できる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-hanging-sign",
@@ -41945,10 +41980,10 @@ const TERMS = [
       "看",
       "板"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar hanging sign can label a shop without taking up the wall space below it.",
     "sentenceJa": "ポプラの吊り看板なら、下の壁面を空けたまま店名などを表示できる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-sapling",
@@ -41963,10 +41998,10 @@ const TERMS = [
       "苗",
       "木"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "One poplar sapling does not guarantee a leaf color; its mature tree can choose among three variants.",
     "sentenceJa": "1本のポプラの苗木から育つ木の葉色は固定ではなく、3種類のどれかになる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-shelf",
@@ -41980,10 +42015,10 @@ const TERMS = [
     "kanji": [
       "棚"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar shelf adds horizontal detail without using a full cube of wood.",
     "sentenceJa": "ポプラの棚は木材1ブロック分を埋めずに、横方向の細かな装飾を加えられる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-boat",
@@ -41995,10 +42030,10 @@ const TERMS = [
     "wordMeaning": "boat = 小型の船・ボート。",
     "etymology": "boat は比較的小型の船を表す基本語。ship が大型船を指すことが多いのに対し、Minecraftの一人称で扱う乗り物には boat が使われる。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar boat carries the new wood palette from forest builds onto rivers and lakes.",
     "sentenceJa": "ポプラのボートは、新しい木材の色合いを森の建築から川や湖の移動にも持ち込める。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-boat-with-chest",
@@ -42010,10 +42045,10 @@ const TERMS = [
     "wordMeaning": "with = ～付きの、chest = 箱・チェスト。",
     "etymology": "with は「～と一緒に・～を備えた」。Boat with Chest は後ろから情報を足す英語らしい語順で、「チェストを備えたボート」と読める。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A poplar boat with chest can move supplies across water while keeping the rider mobile.",
     "sentenceJa": "チェスト付きのポプラのボートなら、水上を移動しながら物資も一緒に運べる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "red-poplar-leaves",
@@ -42029,10 +42064,10 @@ const TERMS = [
       "色",
       "葉"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Red poplar leaves shed matching particles, so the falling color agrees with the canopy.",
     "sentenceJa": "赤色のポプラの葉は同じ色の落葉パーティクルを出し、樹冠と落ち葉の色がそろう。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "orange-poplar-leaves",
@@ -42048,10 +42083,10 @@ const TERMS = [
       "色",
       "葉"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Orange poplar leaves create a middle tone between the red and yellow variants.",
     "sentenceJa": "橙色のポプラの葉は、赤と黄の葉の中間になる色合いを作る。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "yellow-poplar-leaves",
@@ -42067,10 +42102,10 @@ const TERMS = [
       "色",
       "葉"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Yellow poplar leaves brighten the canopy and make the dappled forest look more autumnal.",
     "sentenceJa": "黄色のポプラの葉は樹冠を明るくし、まだらな森をより秋らしい見た目にする。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "red-shrub",
@@ -42085,25 +42120,25 @@ const TERMS = [
       "赤",
       "茂"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Bone meal can spread a red shrub into a nearby open space instead of simply making it taller.",
     "sentenceJa": "赤い茂みに骨粉を使うと、単に高くなるのではなく近くの空き場所へ増えることがある。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "shelf-mushroom",
     "category": "ブロック（木材・植物）",
     "en": "Shelf Mushroom",
-    "ja": "シェルフマッシュルーム",
-    "reading": "しぇるふまっしゅるーむ",
+    "ja": "サルノコシカケ",
+    "reading": "さるのこしかけ",
     "meaning": "ポプラの幹や倒木に生え、大小2段階があり、踏むと少し弾む性質を持つキノコ。",
     "wordMeaning": "shelf = 棚、mushroom = キノコ。",
     "etymology": "shelf mushroom は現実にも使われる表現で、木の幹から棚板のように横へ張り出すキノコを指す。形をそのまま名前にした分かりやすい複合語。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A shelf mushroom can grow larger with bone meal and gives a small bounce when stepped on.",
-    "sentenceJa": "シェルフマッシュルームは骨粉で大きくでき、上に乗ると少し跳ねる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "sentenceJa": "サルノコシカケは骨粉で大きくでき、上に乗ると少し跳ねる。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "falling-leaf-particle",
@@ -42118,10 +42153,10 @@ const TERMS = [
       "落",
       "葉"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Each poplar color uses a falling leaf particle that matches the leaves above it.",
     "sentenceJa": "ポプラの各色は、上にある葉と同じ色の落葉パーティクルを使う。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "poplar-leaf-ambience",
@@ -42138,10 +42173,10 @@ const TERMS = [
       "境",
       "音"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Poplar leaf ambience adds a background sound layer even when the player is not interacting with a block.",
     "sentenceJa": "ポプラの葉の環境音は、プレイヤーがブロックを操作していない時にも背景の音を加える。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "wool-stairs",
@@ -42158,10 +42193,10 @@ const TERMS = [
       "階",
       "段"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Wool stairs bring soft color onto ramps, seats, and layered interior shapes.",
     "sentenceJa": "羊毛の階段は、坂状の形・椅子・重なった内装に柔らかな色を持ち込める。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/46861657001101-Minecraft-Java-Edition-26-3-Snapshot-1",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
     "subcategory": "階段・ハーフブロック・壁"
   },
   {
@@ -42177,10 +42212,10 @@ const TERMS = [
       "羊",
       "毛"
     ],
-    "added": "2026 Drop 3 testing / Java 26.3 Snapshot",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Three wool slabs of one color can be used to craft a matching cushion in the new drop.",
     "sentenceJa": "同じ色の羊毛のハーフブロック3個から、その色のクッションを作れる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/47787720931213-Minecraft-Bedrock-Edition-26-40",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
     "subcategory": "階段・ハーフブロック・壁"
   },
   {
@@ -42193,26 +42228,28 @@ const TERMS = [
     "wordMeaning": "cushion = 座布団・クッション。",
     "etymology": "cushion は椅子や床に置く柔らかな詰め物。動詞では「衝撃を和らげる」という意味もあり、柔らかく受け止めるイメージが共通する。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Bedrock 26.40 experiment",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A cushion gives players a place to sit without filling the space with a full chair-shaped build.",
     "sentenceJa": "クッションなら、椅子型の大きな建築を置かなくても座る場所を作れる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/47787720931213-Minecraft-Bedrock-Edition-26-40",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
     "subcategory": "装飾・内装"
   },
   {
     "id": "straw-bed",
     "category": "ブロック（機能・装置）",
     "en": "Straw Bed",
-    "ja": "わらのベッド",
+    "ja": "藁のベッド",
     "reading": "わらのべっど",
     "meaning": "夜を越すために一度だけ使え、通常のベッドと違ってリスポーン地点を設定しない新しい寝具。",
     "wordMeaning": "straw = わら、bed = 寝床。",
     "etymology": "straw は穀物の茎を乾かした「わら」。hay は家畜の餌になる乾草で、straw と hay は似て見えて用途や材料が異なる。",
-    "kanji": [],
-    "added": "2026 Drop 3 testing / Bedrock 26.40 experiment",
+    "kanji": [
+          "藁"
+    ],
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A straw bed skips the night once but does not replace your normal respawn point.",
-    "sentenceJa": "わらのベッドは一度だけ夜を越せるが、通常のリスポーン地点は置き換えない。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/47787720931213-Minecraft-Bedrock-Edition-26-40"
+    "sentenceJa": "藁のベッドは一度だけ夜を越せるが、通常のリスポーン地点は置き換えない。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "concrete-stairs",
@@ -42227,10 +42264,10 @@ const TERMS = [
       "階",
       "段"
     ],
-    "added": "2026 Drop 3 testing / Bedrock Preview 26.50.24",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Concrete stairs let saturated colors continue smoothly around steps and seating.",
     "sentenceJa": "コンクリートの階段なら、鮮やかな色を段差や座席の形にも滑らかにつなげられる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/47907593889677-Minecraft-Beta-Preview-26-50-24",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
     "subcategory": "階段・ハーフブロック・壁"
   },
   {
@@ -42243,10 +42280,10 @@ const TERMS = [
     "wordMeaning": "concrete = コンクリート、slab = 平板。",
     "etymology": "slab は「厚い平板」。コンクリートは現実でも slab と組み合わせて concrete slab「コンクリート床版」のように使われるため、実際の建築英語にもつながる。",
     "kanji": [],
-    "added": "2026 Drop 3 testing / Bedrock Preview 26.50.24",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "Concrete slabs can add half-height color bands without introducing a different material.",
     "sentenceJa": "コンクリートのハーフブロックは、別素材を混ぜずに半分の高さの色帯を作れる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/47907593889677-Minecraft-Beta-Preview-26-50-24",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
     "subcategory": "階段・ハーフブロック・壁"
   },
   {
@@ -42255,7 +42292,7 @@ const TERMS = [
     "en": "Explorer Map",
     "ja": "探検家の地図",
     "reading": "たんけんかのちず",
-    "meaning": "特定の構造物などへ向かう手掛かりを示す地図。2026年第3弾Game Dropでは廃キャンプのチェストから複数種類の目的地へ導く地図が見つかる。",
+    "meaning": "特定の構造物などへ向かう手掛かりを示す地図。Wilderness Boundでは放棄されたキャンプのチェストから複数種類の目的地へ導く地図が見つかる。",
     "wordMeaning": "explorer = 探検する人、map = 地図。",
     "etymology": "explore「探検する」に人を表す -er が付いて explorer「探検家」。Explorer Map は「探検するための地図」と「探検家の地図」の両方の感覚で覚えられる。",
     "kanji": [
@@ -42265,10 +42302,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "2026 Drop 3 testing / Bedrock Preview 26.50.24",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "An explorer map found at an abandoned camp may point toward an ancient city, mineshaft, or another destination.",
-    "sentenceJa": "廃キャンプで見つかる探検家の地図は、古代都市や廃坑など別の目的地を示すことがある。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/47907593889677-Minecraft-Beta-Preview-26-50-24"
+    "sentenceJa": "放棄されたキャンプで見つかる探検家の地図は、古代都市や廃坑など別の目的地を示すことがある。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "map-icon",
@@ -42283,10 +42320,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "2026 Drop 3 testing / Bedrock Preview 26.50.24",
+    "added": "Wilderness Bound / Java 26.3・Bedrock 26.50 / 2026-09-15",
     "sentence": "A clearer map icon can tell the player what kind of destination an explorer map is leading toward.",
     "sentenceJa": "分かりやすい地図アイコンは、探検家の地図がどの種類の目的地へ向かうかを伝えられる。",
-    "source": "https://feedback.minecraft.net/hc/en-us/articles/47907593889677-Minecraft-Beta-Preview-26-50-24"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "right-click-emulation-java",
@@ -42808,17 +42845,17 @@ const TERMS = [
     "en": "Invite Code",
     "ja": "招待コード",
     "reading": "しょうたいこーど",
-    "meaning": "Realmへ参加してもらうために発行・管理できるコード。Java 26.3 Snapshot 8では有効/無効や期限も設定できる。",
+    "meaning": "Realmへ参加してもらうために発行・管理できるコード。Java 26.3では有効/無効、削除、期限の設定などを管理できる。",
     "wordMeaning": "invite = 招待する、code = 記号や文字の組み合わせ。",
     "etymology": "invite はラテン語系の「招く」に由来する語。ITでは人をサービスへ招くための短い文字列にも使われる。",
     "kanji": [
       "招",
       "待"
     ],
-    "added": "Java 26.3 Snapshot 8 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "A Realm owner can disable an invite code without deleting the Realm.",
     "sentenceJa": "Realmの所有者は、Realm自体を削除せず招待コードだけを無効にできる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-8"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "join-realm-screen-java",
@@ -42833,10 +42870,10 @@ const TERMS = [
       "参",
       "加"
     ],
-    "added": "Java 26.3 Snapshot 8 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "Enter an invite code on the Join Realm screen to connect to the shared world.",
     "sentenceJa": "Realm参加画面で招待コードを入力すると、共有ワールドへ接続できる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-8"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "world-options-java",
@@ -42941,10 +42978,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 8 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "The Buried Ancient City Map points explorers toward an ancient city.",
     "sentenceJa": "埋もれた古代都市の地図は、探索者を古代都市の方向へ導く。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-8"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "buried-mineshaft-map",
@@ -42961,29 +42998,30 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 8 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "A Buried Mineshaft Map gives exploration a destination below the surface.",
     "sentenceJa": "埋もれた廃坑の地図があると、地下探索に明確な目的地を持てる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-8"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "abandoned-camp-map",
     "category": "アイテム（その他）",
     "en": "Abandoned Camp Map",
-    "ja": "廃キャンプの地図",
-    "reading": "はいきゃんぷのちず",
-    "meaning": "別の廃キャンプを探すためのExplorer Map系アイテム。",
+    "ja": "放棄されたキャンプの地図",
+    "reading": "ほうきされたきゃんぷのちず",
+    "meaning": "別の放棄されたキャンプを探すためのExplorer Map系アイテム。",
     "wordMeaning": "abandoned = 放棄された、camp = 野営地、map = 地図。",
     "etymology": "abandon は「見捨てる・放棄する」。abandoned は人が去った場所の説明でよく使う。",
     "kanji": [
-      "廃",
-      "地",
-      "図"
+          "放",
+          "棄",
+          "地",
+          "図"
     ],
-    "added": "Java 26.3 Snapshot 7-8 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "An Abandoned Camp Map can lead you toward another camp in the wilderness.",
-    "sentenceJa": "廃キャンプの地図は、荒野にある別の廃キャンプを探す手掛かりになる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-8"
+    "sentenceJa": "放棄されたキャンプの地図は、荒野にある別の放棄されたキャンプを探す手掛かりになる。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "desert-pyramid-map",
@@ -43000,10 +43038,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "Use the Desert Pyramid Map when your next goal is a desert structure.",
     "sentenceJa": "次の目的地を砂漠の構造物にしたいときは、砂漠のピラミッドの地図が役立つ。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "warm-ocean-ruins-map",
@@ -43024,77 +43062,74 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "The Warm Ocean Ruins Map encourages a trip from land into warm seas.",
     "sentenceJa": "暖かい海の海底遺跡の地図は、陸上探索から暖かい海への旅につなげてくれる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "trial-explorer-map",
     "category": "アイテム（その他）",
-    "en": "Trial Explorer Map",
-    "ja": "試練の探検家の地図",
-    "reading": "しれんのたんけんかのちず",
-    "meaning": "Trial Chambersを探すExplorer Map。",
-    "wordMeaning": "trial = 試練・試験、explorer = 探検家、map = 地図。",
-    "etymology": "explorer は explore（探検する）+ -er（～する人）。「探検する人」がexplorer。",
+    "en": "Buried Trial Chambers Map",
+    "ja": "埋もれた試練の間の地図",
+    "reading": "うもれたしれんのまのちず",
+    "meaning": "試練の間の位置を示すExplorer Mapの一種。Java 26.3で独立した地図アイテム名として整理された。",
+    "wordMeaning": "buried = 埋もれた、trial = 試練、chambers = 部屋・間、map = 地図。",
+    "etymology": "buried は bury（埋める）の過去分詞。Trial Chambers（試練の間）への地図であることを名称そのものが示す。",
     "kanji": [
-      "試",
-      "練",
-      "探",
-      "検",
-      "家",
-      "地",
-      "図"
+          "埋",
+          "試",
+          "練",
+          "間",
+          "地",
+          "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
-    "sentence": "A Trial Explorer Map points the way toward trial chambers.",
-    "sentenceJa": "試練の探検家の地図は、試練の間を探す方向を示す。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "added": "Java 26.3 / 2026-09-15",
+    "sentence": "A Buried Trial Chambers Map points the way toward trial chambers.",
+    "sentenceJa": "埋もれた試練の間の地図は、試練の間を探す方向を示す。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "jungle-explorer-map",
     "category": "アイテム（その他）",
-    "en": "Jungle Explorer Map",
-    "ja": "ジャングル探検家の地図",
-    "reading": "じゃんぐるたんけんかのちず",
-    "meaning": "ジャングルの構造物を探すためのExplorer Map。",
-    "wordMeaning": "jungle = 密林、explorer = 探検家。",
-    "etymology": "jungle は熱帯の密生した森林を表す語。Minecraftではバイオーム名としても使われる。",
+    "en": "Jungle Pyramid Map",
+    "ja": "ジャングルの寺院の地図",
+    "reading": "じゃんぐるのじいんのちず",
+    "meaning": "ジャングルの寺院の位置を示すExplorer Mapの一種。Java 26.3で独立した地図アイテム名として整理された。",
+    "wordMeaning": "jungle = 密林、pyramid = ピラミッド、map = 地図。",
+    "etymology": "英語名はJungle Pyramid、日本語のストラクチャー名は「ジャングルの寺院」。同じ構造物を指す名称差にも気付ける地図名。",
     "kanji": [
-      "探",
-      "検",
-      "家",
-      "地",
-      "図"
+          "寺",
+          "院",
+          "地",
+          "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
-    "sentence": "The Jungle Explorer Map gives a clear target for a long jungle expedition.",
-    "sentenceJa": "ジャングル探検家の地図は、長いジャングル遠征に明確な目的地を与える。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "added": "Java 26.3 / 2026-09-15",
+    "sentence": "A Jungle Pyramid Map points explorers toward a jungle temple.",
+    "sentenceJa": "ジャングルの寺院の地図は、探索者をジャングルの寺院へ導く。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "swamp-explorer-map",
     "category": "アイテム（その他）",
-    "en": "Swamp Explorer Map",
-    "ja": "沼地探検家の地図",
-    "reading": "ぬまちたんけんかのちず",
-    "meaning": "沼地方面の探索を助けるExplorer Map。",
-    "wordMeaning": "swamp = 沼地、explorer = 探検家。",
-    "etymology": "swamp は水が多く地面の柔らかい湿地を表す。wetland（湿地）との関連も覚えられる。",
+    "en": "Swamp Hut Map",
+    "ja": "沼地の小屋の地図",
+    "reading": "ぬまちのこやのちず",
+    "meaning": "沼地の小屋の位置を示すExplorer Mapの一種。Java 26.3で独立した地図アイテム名として整理された。",
+    "wordMeaning": "swamp = 沼地、hut = 小屋、map = 地図。",
+    "etymology": "hut はhouseより小さく簡素な「小屋」。Swamp Hutという構造物名がそのまま地図名に使われる。",
     "kanji": [
-      "沼",
-      "地",
-      "探",
-      "検",
-      "家",
-      "地",
-      "図"
+          "沼",
+          "地",
+          "小",
+          "屋",
+          "地",
+          "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
-    "sentence": "Follow a Swamp Explorer Map when you want a destination among wetlands.",
-    "sentenceJa": "沼地探検家の地図は、湿地を探索するときの目的地を示してくれる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "added": "Java 26.3 / 2026-09-15",
+    "sentence": "Follow a Swamp Hut Map when you want to find a hut in the wetlands.",
+    "sentenceJa": "沼地の小屋の地図は、湿地にある小屋を探す手掛かりになる。",
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "desert-village-map",
@@ -43112,10 +43147,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "A Desert Village Map can turn a desert crossing into a search for shelter.",
     "sentenceJa": "砂漠の村の地図があれば、砂漠横断を村探しの旅にできる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "plains-village-map",
@@ -43133,10 +43168,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "The Plains Village Map sends the player toward a settlement in open grassland.",
     "sentenceJa": "平原の村の地図は、開けた草原にある村へプレイヤーを導く。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "savanna-village-map",
@@ -43152,10 +43187,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "A Savanna Village Map links map reading with a journey through dry grasslands.",
     "sentenceJa": "サバンナの村の地図は、地図を読む練習と乾いた草原の旅を結び付ける。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "snowy-village-map",
@@ -43173,10 +43208,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "Pack warm gear before following a Snowy Village Map into colder terrain.",
     "sentenceJa": "雪原の村の地図をたどって寒冷地へ向かう前に、装備を整えよう。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "taiga-village-map",
@@ -43192,10 +43227,10 @@ const TERMS = [
       "地",
       "図"
     ],
-    "added": "Java 26.3 Snapshot 7 / testing",
+    "added": "Java 26.3 / 2026-09-15",
     "sentence": "The Taiga Village Map combines navigation practice with a trip through conifer forests.",
     "sentenceJa": "タイガの村の地図は、針葉樹林を進む旅と方位を読む練習を組み合わせられる。",
-    "source": "https://www.minecraft.net/en-us/article/minecraft-26-3-snapshot-7"
+    "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
   },
   {
     "id": "sdl3-java",
@@ -44199,6 +44234,129 @@ const TERMS = [
     "sentence": "Microsoft announced an agreement to acquire Mojang and the Minecraft franchise in 2014.",
     "sentenceJa": "マイクロソフトは2014年、MojangとMinecraftフランチャイズを取得する契約を発表した。",
     "source": "https://news.microsoft.com/source/2014/09/15/minecraft-to-join-microsoft/"
+  },
+  {
+      "id": "wilderness-bound",
+      "category": "エディション・技術",
+      "subcategory": "エディション・サービス・更新",
+      "en": "Wilderness Bound",
+      "ja": "ウィルダネス・バウンド",
+      "reading": "うぃるだねすばうんど",
+      "meaning": "2026年9月15日にJava Edition 26.3とBedrock Edition 26.50で公開された、2026年第3弾のGame Drop。まだらな森、ポプラ、放棄されたキャンプ、クッション、藁のベッドなどを追加した。",
+      "wordMeaning": "wilderness = 人の手があまり入っていない自然・荒野、bound = ～へ向かう・行きの。",
+      "etymology": "be bound for ... は「～へ向かう」。Wilderness Bound は、大自然へ出発する今回の探索・キャンプのテーマを表すタイトルとして読める。",
+      "kanji": [],
+      "added": "2026 Game Drop 3 / 2026-09-15",
+      "sentence": "Wilderness Bound sends players into the dappled forest with new camping and exploration features.",
+      "sentenceJa": "ウィルダネス・バウンドでは、キャンプや探索の新要素とともに、まだらな森へ冒険に出かける。",
+      "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3"
+  },
+  {
+      "id": "order-independent-transparency",
+      "category": "エディション・技術",
+      "subcategory": "実行環境・デバッグ",
+      "en": "Order-independent Transparency",
+      "ja": "OIT（オーダーインディペンデント・トランスペアレンシー）",
+      "reading": "おーあいてぃー おーだーいんでぃぺんでんと とらんすぺあれんしー",
+      "meaning": "Java Edition 26.3の「Improved Transparency」で使われる透明描画アルゴリズム。半透明のものを描く順番へ依存しにくくし、透明物越しの表示問題を改善する。",
+      "wordMeaning": "order-independent = 順序に依存しない、transparency = 透明性・透明度。",
+      "etymology": "コンピューターグラフィックスで透明物を描く順番の問題を扱う用語。Minecraftの公式リリースノートでは略称OITも使われる。",
+      "kanji": [],
+      "added": "Java 26.3 / 2026-09-15",
+      "sentence": "Order-independent transparency can render translucent objects without sorting them back to front.",
+      "sentenceJa": "OITでは、半透明の物体を奥から手前へ並べ替えなくても描画できる。",
+      "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
+      "edition": "java-tech",
+      "editionNote": "Java Edition 26.3の描画技術。"
+  },
+  {
+      "id": "gothic-language",
+      "category": "ゲームシステム",
+      "subcategory": "設定・アクセシビリティ",
+      "en": "Gothic Language",
+      "ja": "ゴート語",
+      "reading": "ごーとご",
+      "meaning": "Java Edition 26.3で言語サポートに追加されたゴート語。Minecraftの言語選択で扱われる言語の一つ。",
+      "wordMeaning": "Gothic = ゴート語・ゴート族に関する、language = 言語。",
+      "etymology": "Gothic は歴史的なゲルマン系言語であるゴート語を指す名称としても使われる。Minecraftでは表示言語の選択肢として追加された。",
+      "kanji": [
+          "語"
+      ],
+      "added": "Java 26.3 / 2026-09-15",
+      "sentence": "Java Edition 26.3 added Gothic as a supported language.",
+      "sentenceJa": "Java Edition 26.3では、対応言語としてゴート語が追加された。",
+      "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
+      "edition": "java-only",
+      "editionNote": "Java Edition 26.3の言語サポートとして追加。"
+  },
+  {
+      "id": "ocean-monument-map",
+      "category": "アイテム（その他）",
+      "en": "Ocean Monument Map",
+      "ja": "海底神殿の地図",
+      "reading": "かいていしんでんのちず",
+      "meaning": "海底神殿の位置を示すExplorer Map。Java 26.3ではExplorer Mapが独立したアイテムになり、この名称と専用アイコンを持つ。",
+      "wordMeaning": "ocean = 海洋、monument = 記念建造物・巨大な建造物、map = 地図。",
+      "etymology": "Ocean Monumentは日本語版の「海底神殿」。目的地のストラクチャー名をそのままMapに付けた名称。",
+      "kanji": [
+          "海",
+          "底",
+          "神",
+          "殿",
+          "地",
+          "図"
+      ],
+      "added": "Java 26.3 / 2026-09-15",
+      "sentence": "An Ocean Monument Map points explorers toward an ocean monument.",
+      "sentenceJa": "海底神殿の地図は、探索者を海底神殿へ導く。",
+      "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
+      "edition": "java-only",
+      "editionNote": "Java 26.3で独立したExplorer Mapアイテムとして整理。"
+  },
+  {
+      "id": "woodland-mansion-map",
+      "category": "アイテム（その他）",
+      "en": "Woodland Mansion Map",
+      "ja": "森の洋館の地図",
+      "reading": "もりのようかんのちず",
+      "meaning": "森の洋館の位置を示すExplorer Map。Java 26.3ではExplorer Mapが独立したアイテムになり、この名称と専用アイコンを持つ。",
+      "wordMeaning": "woodland = 森林地帯、mansion = 大邸宅、map = 地図。",
+      "etymology": "Woodland Mansionは日本語版の「森の洋館」。目的地の固有名称がそのまま地図名になる。",
+      "kanji": [
+          "森",
+          "洋",
+          "館",
+          "地",
+          "図"
+      ],
+      "added": "Java 26.3 / 2026-09-15",
+      "sentence": "A Woodland Mansion Map gives a direct exploration goal in distant forests.",
+      "sentenceJa": "森の洋館の地図は、遠い森を探索するときの明確な目的地を示す。",
+      "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
+      "edition": "java-only",
+      "editionNote": "Java 26.3で独立したExplorer Mapアイテムとして整理。"
+  },
+  {
+      "id": "buried-treasure-map",
+      "category": "アイテム（その他）",
+      "en": "Buried Treasure Map",
+      "ja": "埋もれた宝の地図",
+      "reading": "うもれたたからのちず",
+      "meaning": "埋もれた宝の位置を示す地図。Java 26.3ではExplorer Map群と同様に独立した地図アイテム名と専用アイコンが整理された。",
+      "wordMeaning": "buried = 埋もれた、treasure = 宝、map = 地図。",
+      "etymology": "bury（埋める）の過去分詞buriedとtreasure（宝）を組み合わせた、目的地をそのまま表す名称。",
+      "kanji": [
+          "埋",
+          "宝",
+          "地",
+          "図"
+      ],
+      "added": "Java 26.3 / 2026-09-15",
+      "sentence": "A Buried Treasure Map marks the search for treasure hidden below the surface.",
+      "sentenceJa": "埋もれた宝の地図は、地面の下に隠された宝を探す手掛かりになる。",
+      "source": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
+      "edition": "java-only",
+      "editionNote": "Java 26.3で独立した地図アイテムとして整理。"
   }
 ]
 

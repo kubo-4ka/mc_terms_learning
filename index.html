@@ -2,12 +2,26 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101214" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Minecraftことば学習帳" />
     <meta
       name="description"
       content="Minecraftの用語から英語と漢字を楽しく学ぶ個人学習用Webアプリ"
     />
     <title>Minecraftことば学習帳</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body data-theme="coal" class="is-booting">
@@ -27,7 +41,14 @@
             "diamond",
             "coal",
           ];
-          if (allowed.includes(saved)) document.body.dataset.theme = saved;
+          const theme = allowed.includes(saved) ? saved : "chicken";
+          document.body.dataset.theme = theme;
+          const bg = getComputedStyle(document.body)
+            .getPropertyValue("--bg")
+            .trim();
+          const themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (bg && themeMeta) themeMeta.setAttribute("content", bg);
+          if (bg) document.documentElement.style.backgroundColor = bg;
         } catch (_) {}
         window.setTimeout(() => {
           const overlay = document.getElementById("bootOverlay");
@@ -141,8 +162,8 @@
           <article class="info-card">
             <h3>Minecraftの歴史と現在</h3>
             <p>
-              このアプリは、<strong>2026年8月25日</strong>時点の公式資料を確認し、<strong
-                >Java Edition 26.2 / Bedrock Edition 26.45</strong
+              このアプリは、<strong>2026年9月24日</strong>時点の公式資料を確認し、<strong
+                >Java Edition 26.3 / Bedrock Edition 26.51</strong
               >
               を安定版の基準として整理しています。ゲーム更新後は、名称や仕様が変わる場合があります。
             </p>
@@ -225,7 +246,7 @@
               treeコマンド風に見る <span class="experimental-badge">実験</span>
             </h3>
             <p>
-              同じ2,338語を、分類・Edition・漢字の学習段階・英語の頭文字という別の観点から、文字だけの階層一覧として眺められます。
+              同じ2,344語を、分類・Edition・漢字の学習段階・英語の頭文字という別の観点から、文字だけの階層一覧として眺められます。
             </p>
           </div>
           <details id="commandTreePanel" class="tree-root command-tree-panel">
@@ -493,16 +514,16 @@
           </p>
           <div class="history-grid basis-grid">
             <div>
-              <span>確認日</span><strong>2026-08-27</strong
+              <span>確認日</span><strong>2026-09-24</strong
               ><small>この日までの公式資料を確認</small>
             </div>
             <div>
-              <span>Java Edition</span><strong>26.2</strong
-              ><small>安定版</small>
+              <span>Java Edition</span><strong>26.3</strong
+              ><small>Wilderness Boundを含む安定版</small>
             </div>
             <div>
-              <span>Bedrock Edition</span><strong>26.45</strong
-              ><small>2026-08-20 Hotfixを含む安定版</small>
+              <span>Bedrock Edition</span><strong>26.51</strong
+              ><small>Wilderness Bound後のHotfixを含む安定版</small>
             </div>
           </div>
           <p class="list-note">
@@ -603,6 +624,10 @@
             Minecraft は Microsoft / Mojang Studios
             の商標・著作物です。本アプリにはゲーム画像・テクスチャ・音源を同梱していません。
           </p>
+          <p>
+            GitHub
+            PagesなどのHTTPS環境ではホーム画面へWebアプリとして追加できます。初回にオンラインで読み込んだ主要ファイルは端末へ保存され、その後はオフラインでも学習画面を利用できます。外部の公式資料リンクや端末側の音声機能は、通信状況・OS・ブラウザによって利用条件が異なります。
+          </p>
         </article>
       </section>
     </main>
@@ -645,7 +670,7 @@
     </dialog>
 
     <footer>
-      Minecraftことば学習帳 / 情報確認: 2026-08-27 / Java 26.2 / Bedrock 26.45
+      Minecraftことば学習帳 / 情報確認: 2026-09-24 / Java 26.3 / Bedrock 26.51
     </footer>
     <script src="data.js"></script>
     <script src="app.js"></script>
