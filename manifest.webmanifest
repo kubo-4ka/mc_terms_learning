@@ -3,6 +3,7 @@
   "short_name": "MCことば学習帳",
   "description": "Minecraftの用語から英語・漢字・ゲーム知識を学ぶWebアプリ",
   "lang": "ja",
+  "id": "/mc_terms_learning/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
